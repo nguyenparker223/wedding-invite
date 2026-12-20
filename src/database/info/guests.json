@@ -1,0 +1,6 @@
+[
+  { "id": "an", "name": "Nguyễn Văn An", "specialNote": true,
+    "specialNoteContent": "An ơi, cảm ơn cậu đã luôn bên cạnh tớ suốt bao năm. Hôm đó nhớ đến sớm nhé!",
+    "participate": false, "noParticipate": 0, "guestMsg": "" },
+  { "id": "binh", "name": "Trần Thị Bình", "specialNote": false, "participate": false, "noParticipate": 0, "guestMsg": "" }
+]

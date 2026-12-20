@@ -1,0 +1,4 @@
+{
+  "groom": { "title": "Nhà trai", "father": "Ông Cù Văn A", "mother": "Bà Nguyễn Thị B", "address": "Số 1, đường ABC, quận/huyện XYZ, Hà Nội" },
+  "bride": { "title": "Nhà gái", "father": "Ông Đặng Văn C", "mother": "Bà Trần Thị D", "address": "Số 2, đường DEF, quận/huyện UVW, Hà Nội" }
+}

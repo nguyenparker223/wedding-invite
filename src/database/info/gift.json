@@ -1,0 +1,4 @@
+{
+  "groom": { "bank": "Ngân hàng ...", "accountName": "CU KHOI NGUYEN", "accountNumber": "0000000000", "qrImage": "groom-qr" },
+  "bride": { "bank": "Ngân hàng ...", "accountName": "DANG KIM NGAN", "accountNumber": "1111111111", "qrImage": "bride-qr" }
+}

@@ -1,0 +1,7 @@
+{
+  "weddingDate": "2027-02-21",
+  "events": [
+    { "side": "bride", "name": "Lễ ăn hỏi", "date": "2027-01-16", "time": "09:00", "venue": "Tư gia nhà gái", "address": "Số 2, đường DEF, Hà Nội" },
+    { "side": "groom", "name": "Lễ thành hôn", "date": "2027-02-21", "time": "11:00", "venue": "Trung tâm tiệc cưới ...", "address": "Số 3, đường GHI, Hà Nội" }
+  ]
+}
