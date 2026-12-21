@@ -1,4 +1,16 @@
 {
-  "bride": { "fullName": "Đặng Kim Ngân", "shortName": "Kim Ngân", "role": "Cô dâu", "intro": "Dịu dàng, hay cười và luôn là người giữ cho mọi thứ ấm áp.", "photoId": 1 },
-  "groom": { "fullName": "Cù Khôi Nguyên", "shortName": "Khôi Nguyên", "role": "Chú rể", "intro": "Ít nói nhưng chu đáo, luôn biết cách làm Ngân bật cười.", "photoId": 2 }
+  "bride": {
+    "fullName": "Đặng Kim Ngân",
+    "shortName": "Kim Ngân",
+    "role": "Cô dâu",
+    "intro": "Dịu dàng, hay cười và luôn là người giữ cho mọi thứ ấm áp.",
+    "photoId": "PLUS8519_1"
+  },
+  "groom": {
+    "fullName": "Cù Khôi Nguyên",
+    "shortName": "Khôi Nguyên",
+    "role": "Chú rể",
+    "intro": "Ít nói nhưng chu đáo, luôn biết cách làm Ngân bật cười.",
+    "photoId": "PLUS8528_1"
+  }
 }
