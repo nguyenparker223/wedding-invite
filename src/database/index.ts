@@ -7,6 +7,7 @@ import slides from './info/slideImages.json'
 import dress from './info/dressCode.json'
 import gift from './info/gift.json'
 import site from './info/site.json'
+import imageManifest from './image-manifest.json'
 import type { Couple, Families, WeddingInfo, Guest, ImageItem, DressCode, Gift, SiteConfig, Side } from './types'
 
 export const coupleInfo = couple as Couple
@@ -22,23 +23,22 @@ export const giftInfo = gift as Gift
 export const siteConfig = site as SiteConfig
 
 /* ---------- Ảnh: bỏ vào src/database/images/pageN/ ---------- */
-const imgs = import.meta.glob('./images/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
-  eager: true, query: '?url', import: 'default',
-}) as Record<string, string>
+const imgs = imageManifest as Record<string, { full: string; thumbnail?: string }>
 const EXTS = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP']
+const imageUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
 /** Ảnh theo tên file (không đuôi): imageByName('page9', 'groom-qr') -> images/page9/groom-qr.png */
 export const imageByName = (folder: string, name: string | number) => {
   for (const ext of EXTS) {
-    const u = imgs[`./images/${folder}/${name}.${ext}`]
-    if (u) return u
+    const image = imgs[`./images/${folder}/${name}.${ext}`]
+    if (image) return imageUrl(image.full)
   }
 }
 /** Ảnh theo id (chuỗi): imageById('page2', 'first-meet') -> images/page2/first-meet.jpg */
 export const imageById = (folder: string, id: string | number) => imageByName(folder, id)
 export const firstImage = (folder: string) => {
   const k = Object.keys(imgs).filter((x) => x.startsWith(`./images/${folder}/`)).sort()[0]
-  return k ? imgs[k] : undefined
+  return k ? imageUrl(imgs[k].full) : undefined
 }
 
 /** Tất cả ảnh trong 1 thư mục (sắp theo tên, 2 < 10): dùng cho component không có chữ, bỏ ảnh vào là tự hiện */
@@ -46,7 +46,14 @@ export const imagesIn = (folder: string): string[] =>
   Object.keys(imgs)
     .filter((k) => k.startsWith(`./images/${folder}/`))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-    .map((k) => imgs[k])
+    .map((k) => imageUrl(imgs[k].full))
+
+/** Thumbnail nhỏ cho dải phim để không phải tải và thu nhỏ ảnh gốc trên trình duyệt */
+export const thumbnailsIn = (folder: string): string[] =>
+  Object.keys(imgs)
+    .filter((k) => k.startsWith(`./images/${folder}/`))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .map((k) => imageUrl(imgs[k].thumbnail ?? imgs[k].full))
 
 /* ---------- Nhạc: bỏ 1 file mp3 vào src/database/audio/ ---------- */
 export const musicUrl = Object.values(

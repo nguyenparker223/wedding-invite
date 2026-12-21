@@ -37,11 +37,11 @@ export default function App() {
   const registry: Record<SectionKey, ReactNode> = {
     hero: <Page1Invitation guestName={guest?.name ?? 'Quý khách'} />,
     couple: <Page6CoupleIntro />,
+    filmStrip: <Page10FilmStrip />,
     families: <Page4Families />,
     dressCode: <Page7DressCode />,
     loveStory: <Page2Timeline />,
     gallery: <Page3Slideshow />,
-    filmStrip: <Page10FilmStrip />,
     guestbook: <Page8Guestbook guest={guest} />,
     rsvp: <Page5Rsvp guest={guest} side={side} />,
     gift: <Page9GiftBox side={side} />,

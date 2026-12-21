@@ -2,5 +2,16 @@
   "timelineVariant": "select",
   "slideshowVariant": "coverflow",
   "showCross": false,
-  "sections": ["hero", "couple", "families", "dressCode", "loveStory", "gallery", "filmStrip", "guestbook", "rsvp", "gift"]
+  "sections": [
+    "hero",
+    "couple",
+    "filmStrip",
+    "families",
+    "dressCode",
+    "loveStory",
+    "gallery",
+    "guestbook",
+    "rsvp",
+    "gift"
+  ]
 }

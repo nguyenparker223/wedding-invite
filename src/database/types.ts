@@ -1,6 +1,6 @@
 export type Side = 'groom' | 'bride'
 /** Thứ tự + bật/tắt từng phần của thiệp: sửa mảng `sections` trong info/site.json */
-export type SectionKey = 'hero' | 'couple' | 'families' | 'dressCode' | 'loveStory' | 'gallery' | 'filmStrip' | 'guestbook' | 'rsvp' | 'gift'
+export type SectionKey = 'hero' | 'couple' | 'filmStrip' | 'families' | 'dressCode' | 'loveStory' | 'gallery' | 'guestbook' | 'rsvp' | 'gift'
 
 export interface Person { fullName: string; shortName: string; role: string; intro: string; photoId: string }
 export interface Couple { bride: Person; groom: Person }

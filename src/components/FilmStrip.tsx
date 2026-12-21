@@ -1,6 +1,5 @@
 import FilmReel from './FilmReel'
 import Photo from './Photo'
-import { useThumbnails } from '../hooks/useThumbnails'
 
 export interface FilmFrame { id: string | number; src?: string; alt: string; hint?: string }
 
@@ -9,11 +8,9 @@ export interface FilmFrame { id: string | number; src?: string; alt: string; hin
  * Rê chuột vào để tạm dừng; ngoài màn hình cũng tự dừng. Ảnh được thu nhỏ trước khi chạy để không bị giật.
  */
 export default function FilmStrip({ frames }: { frames: FilmFrame[] }) {
-  const thumbs = useThumbnails(frames.map((f) => f.src), 480)
   if (!frames.length) return null
-  const ready = frames.map((f, i) => ({ ...f, src: f.src ? thumbs[i] : undefined, hint: f.src && !thumbs[i] ? 'Đang tải…' : f.hint }))
-  const reps = Math.max(1, Math.ceil(10 / ready.length)) // đủ dài để phủ kín màn hình rộng
-  const set = Array.from({ length: reps }, () => ready).flat()
+  const reps = Math.max(1, Math.ceil(10 / frames.length)) // đủ dài để phủ kín màn hình rộng
+  const set = Array.from({ length: reps }, () => frames).flat()
   const duration = Math.max(24, set.length * 3.4)
   const cells = (k: string) => set.map((f, i) => (
     <figure className="film-cell" key={`${k}${i}`} aria-hidden={k === 'b'}>
