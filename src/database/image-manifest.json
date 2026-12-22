@@ -39,6 +39,9 @@
     "full": "optimized-images/page10/PLUS8498_1.JPG.webp",
     "thumbnail": "optimized-images/page10/PLUS8498_1.JPG.thumb.webp"
   },
+  "./images/page1/PLUS7686.jpg": {
+    "full": "optimized-images/page1/PLUS7686.jpg.webp"
+  },
   "./images/page6/PLUS8519_1.JPG": {
     "full": "optimized-images/page6/PLUS8519_1.JPG.webp"
   },
@@ -53,9 +56,6 @@
   },
   "./images/page9/PLUS7653.jpg": {
     "full": "optimized-images/page9/PLUS7653.jpg.webp"
-  },
-  "./images/page9/PLUS7667.jpg": {
-    "full": "optimized-images/page9/PLUS7667.jpg.webp"
   },
   "./images/page9/PLUS7686.jpg": {
     "full": "optimized-images/page9/PLUS7686.jpg.webp"

@@ -13,7 +13,6 @@ import Page3Slideshow from './pages/Page3Slideshow'
 import Page8Guestbook from './pages/Page8Guestbook'
 import Page5Rsvp from './pages/Page5Rsvp'
 import Page9GiftBox from './pages/Page9GiftBox'
-import Page10FilmStrip from './pages/Page10FilmStrip'
 import { useAudio } from './hooks/useAudio'
 import { smoothScrollTo, useSectionScroll } from './hooks/useSectionScroll'
 import { currentGuest, currentSide, musicUrl, siteConfig } from './database'
@@ -37,9 +36,7 @@ export default function App() {
   const registry: Record<SectionKey, ReactNode> = {
     hero: <Page1Invitation guestName={guest?.name ?? 'Quý khách'} />,
     couple: <Page6CoupleIntro />,
-    filmStrip: <Page10FilmStrip />,
     families: <Page4Families />,
-    dressCode: <Page7DressCode />,
     loveStory: <Page2Timeline />,
     gallery: <Page3Slideshow />,
     guestbook: <Page8Guestbook guest={guest} />,

@@ -14,8 +14,8 @@ export default function Page6CoupleIntro() {
   const frames = urls.length
     ? urls.map((src, i) => ({ id: i, src, alt: `Ảnh kỷ niệm ${i + 1}` }))
     : Array.from({ length: 6 }, (_, i) => ({ id: i, alt: 'Ảnh chờ', hint: 'images/page10' })) // chưa có ảnh -> khung chờ
-  return (<div>
-    <PageSection tone="white" className="page-couple">
+  return (
+    <PageSection tone="white" className="page-couple page-film">
       <div className="couple-wrap">
         <SectionTitle eyebrow="Cô dâu & Chú rể" title="Hai chúng mình" />
         <div className="couple">
@@ -33,12 +33,7 @@ export default function Page6CoupleIntro() {
           ))}
         </div>
       </div>
+      <div className="film-wrap"><FilmStrip frames={frames} /></div>
     </PageSection>
-    <PageSection tone="white" className="page-film">
-      <div className="film-wrap">
-        {/* <SectionTitle eyebrow="Film" title="Cuộn phim kỷ niệm" /> */}
-        <FilmStrip frames={frames} />
-      </div>
-    </PageSection></div>
   )
 }

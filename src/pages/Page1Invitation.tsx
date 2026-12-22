@@ -16,9 +16,9 @@ export default function Page1Invitation({ guestName }: { guestName: string }) {
         <Reveal delay={300}><p className="lead">đến với đám cưới của chúng mình</p></Reveal>
         <Reveal delay={450}>
           <h1 className="script names">
-            <span className="nm">{coupleInfo.bride.fullName}</span>
+            <span className="nm">{coupleInfo.bride.shortName}</span>
             <span className="amp"> &amp; </span>
-            <span className="nm">{coupleInfo.groom.fullName}</span>
+            <span className="nm">{coupleInfo.groom.shortName}</span>
           </h1>
         </Reveal>
         <Reveal delay={600}><Ornament /></Reveal>
