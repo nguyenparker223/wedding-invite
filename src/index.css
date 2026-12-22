@@ -318,19 +318,41 @@ textarea:focus-visible,
 
 .invite-content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
-  justify-items: center;
-  max-width: 900px;
+  justify-items: stretch;
+  width: 100%;
+  max-width: none;
   padding-bottom: 20px;
 }
 
+.invite-welcome,
+.invite-couple {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.invite-welcome {
+  justify-items: start;
+  text-align: left;
+  padding-left: 96px;
+}
+
+.invite-couple {
+  justify-items: end;
+  text-align: right;
+  padding-right: 226px;
+}
+
 .lead {
-  font: 400 clamp(15px, 2.4vw, 20px) var(--serif);
+  color: var(--green-deep);
+  font: 400 clamp(15px, 2.4vw, 30px) var(--serif);
   letter-spacing: .04em;
 }
 
 .guest {
-  font: 600 clamp(24px, 4.5vw, 38px) var(--serif);
+  font: 600 clamp(24px, 4.5vw, 48px) var(--serif);
 }
 
 .names {
@@ -803,7 +825,7 @@ textarea:focus-visible,
 
 .family-divider {
   color: var(--pink-deep);
-  font-size: 26px;
+  font-size: 126px;
 }
 
 @media (min-width: 800px) {
@@ -910,12 +932,21 @@ textarea:focus-visible,
 }
 
 .page-veil {
-  background: linear-gradient(180deg, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, .35) 45%, rgba(255, 255, 255, .92) 85%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, .35) 25%, rgba(255, 255, 255, .92) 95%);
 }
 
 .page-invite.has-img {
   color: var(--ink);
-  place-items: end center;
+  place-items: start stretch;
+}
+
+.page-invite.no-img {
+  place-items: start stretch;
+}
+
+.page-invite .page-inner {
+  place-items: start stretch;
+  padding: clamp(24px, 4vw, 64px);
 }
 
 .page-invite.has-img .page-inner {
@@ -937,8 +968,8 @@ textarea:focus-visible,
 
 .page-invite .invite-content,
 .page-invite .invite-content * {
-  /* color: var(--paper); */
-  text-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+  color: #FFFDF5;
+  text-shadow: 5px 1px 3px rgba(0, 0, 0, .45);
 }
 
 .cross {
@@ -1994,6 +2025,63 @@ textarea:focus-visible,
 .page:not(.is-active) .film-track,
 .page:not(.is-active) .reel {
   animation-play-state: paused;
+}
+
+@media (max-width: 600px) {
+  .page-invite .page-bg {
+    background-position: calc(50% + 100px) center;
+  }
+
+  .page-invite .page-inner {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    align-content: start;
+    padding: 24px 16px 32px;
+  }
+
+  .page-invite.has-img .page-inner {
+    padding: 24px 16px 32px;
+  }
+
+  .invite-content {
+    grid-template-columns: minmax(0, 1fr);
+    /* justify-items: center; */
+    gap: 8px;
+    padding-bottom: 0;
+  }
+
+  .invite-welcome {
+    /* justify-items: center; */
+    padding: 70px 0;
+    text-align: center;
+  }
+
+  .invite-couple {
+    justify-items: center;
+    padding: 420px 0;
+    text-align: center;
+    align-content: end;
+  }
+
+  .invite-welcome .lead {
+    font-size: clamp(18px, 5vw, 24px);
+  }
+
+  .invite-welcome .guest {
+    font-size: clamp(24px, 7vw, 32px);
+  }
+
+  .invite-couple .names {
+    font-size: clamp(38px, 8vw, 42px);
+    margin-top: 0;
+    white-space: nowrap;
+  }
+
+  .invite-couple .amp {
+    display: inline;
+    font-size: .6em;
+  }
 }
 
 /* ngoài màn hình thì dừng */
